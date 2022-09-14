@@ -84,6 +84,16 @@ public class PermissionManager {
                 permissionCompletion(true)
                 return
             }
+
+            if #available(iOS 12.0, *) {
+                if settings.authorizationStatus == .provisional {
+                    // Provisional authorization
+                    permissionCompletion(true)
+                    return
+                }
+            }
+
+            permissionCompletion(false)
         })
         
         //return UIApplication.shared.isRegisteredForRemoteNotifications
